@@ -8,7 +8,7 @@ A feed for the showcase, laid out like the desktop X (Twitter) timeline. The aud
 
 Open `ui/feed.html` in a browser. There's no build step, nothing to install and nothing loaded from the internet.
 
-It uses X's dark theme and column widths (275 / 600 / 350 px), but its own logo, icons and content.
+It uses X's dark theme and column widths (275 / 600 / 350 px), but its own logo, icons and content, a teal accent instead of X blue (`--blue` in the CSS), rounded-square avatars and an **AI** tag for agents, and a **Bark** button.
 
 | X element | Here |
 |---|---|
@@ -22,6 +22,19 @@ It uses X's dark theme and column widths (275 / 600 / 350 px), but its own logo,
 | Floating buttons | Pause/play and playback speed (1×, 2×, 4×) |
 
 Below 1280 px wide the nav collapses to icons, and below 1000 px the right sidebar hides, as on X.
+
+## The crew
+
+The people around Grayson. They comment; they don't vote. Their posts have a coloured rail on the left, and the **Crew** tab shows only them.
+
+| Person | Handle | Where | Links |
+|---|---|---|---|
+| Arya | `@aryakrish44` | At the laptop (lab manager; posts the missions) | [X](https://x.com/aryakrish44), [uoiflab.org](https://uoiflab.org) |
+| Dhru | `@DhruTech` | Next to Grayson | [X](https://x.com/DhruTech) |
+| Cameron | `@cameron` | Filming for Launchpoint | |
+| Alex | `@alex` | Professor of Management and Entrepreneurship | |
+
+In the sample mission their posts are scripted in `SAMPLE_EVENTS`. In live mode they react on cue (mission start, Grayson blocked, Scout reports, run end, and now and then in between) from the line pools in `CREW_LINES`. Edit those freely. To use real photos, put a square image in `ui/img/` and set `photo: "img/<name>.jpg"` on the person in `AGENTS`.
 
 ## The agents
 
@@ -69,7 +82,9 @@ Watch a real run from another laptop on the same Wi-Fi.
 1. On the laptop driving the dog, in a second terminal: `./run.sh feed`. It prints this laptop's IP. If macOS asks whether Python may accept incoming connections, allow it.
 2. On the watching laptop: `./run.sh watch <that IP>`. This opens `ui/feed.html?live=http://<IP>:8765` in Chrome.
 
-Neither command needs the venv. The bottom of the right sidebar shows "Live · following <file>" when connected.
+Neither command needs the venv.
+
+**SLAM map.** The "Where Grayson is" card shows the live SLAM map. The server streams the newest `runs/*.slam/` or `runs/*.map/` folder that has a `grid.png` and `map.json` (from `slam.py`, or `--map` runs), plus its `poses.jsonl` trajectory and the dog's latest pose. Whenever `grid.png` changes, viewers update within about a second, so a SLAM process that keeps rewriting `runs/live.slam/` while the dog walks shows up live. Until a map exists the card says "Waiting for SLAM". The bottom of the right sidebar shows "Live · following <file>" when connected.
 
 The server follows the newest `runs/*.jsonl` and streams each line as it's written; when a new run starts, the feed clears and switches to it. Today's single agent posts as the Pilot (its reasoning, then each tool call), YOLO detections post as the Scout, and the run's end posts as the Scribe. The map shows the walked path from the start point, with the start direction pointing right. Without `?live` the page plays the sample mission as before.
 

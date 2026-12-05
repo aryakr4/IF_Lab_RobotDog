@@ -14,8 +14,11 @@
   --text: #e7e9ea;
   --muted: #71767b;
   --border: #2f3336;
-  --blue: #1d9bf0;
-  --blue-hover: #1a8cd8;
+  /* IF Lab accent: teal where X uses blue. Change these two to retheme the page. */
+  --blue: #22c3c9;
+  --blue-hover: #1ca7ad;
+  --on-accent: #00191a;
+  --gold: #f5b82e;
   --green: #00ba7c;
   --pink: #f91880;
   --light: #eff3f4;
@@ -35,6 +38,12 @@
   --pilot: #1d9bf0;
   --scribe: #ffd400;
   --system: #e7e9ea;
+
+  /* the crew (people, not agents) */
+  --arya: #f7931a;
+  --dhru: #a3e635;
+  --cameron: #38bdf8;
+  --alex: #cbd5e1;
 
   --font: "TwitterChirp", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color-scheme: dark;
@@ -93,7 +102,7 @@ svg.i.fill { fill: currentColor; stroke: none; }
   position: absolute; top: -6px; right: -6px;
   min-width: 18px; height: 18px; padding: 0 5px;
   border-radius: 9999px; border: 1px solid var(--bg);
-  background: var(--blue); color: #fff;
+  background: var(--blue); color: var(--on-accent);
   font-size: 11px; line-height: 16px; font-weight: 700; text-align: center;
 }
 .btn-post-big {
@@ -131,7 +140,23 @@ svg.i.fill { fill: currentColor; stroke: none; }
 [data-agent="pilot"] { --c: var(--pilot); }
 [data-agent="scribe"] { --c: var(--scribe); }
 [data-agent="system"] { --c: var(--system); }
+[data-agent="arya"] { --c: var(--arya); }
+[data-agent="dhru"] { --c: var(--dhru); }
+[data-agent="cameron"] { --c: var(--cameron); }
+[data-agent="alex"] { --c: var(--alex); }
+/* agents are bots: rounded squares. People and Grayson stay round. */
+.av.bot { border-radius: 11px; }
+.av.bot.s20 { border-radius: 6px; }
+.av.bot.s32 { border-radius: 9px; }
+.av.bot.s134 { border-radius: 30px; }
 svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-left: 2px; vertical-align: -4px; }
+svg.i.verified.gold { color: var(--gold); }
+.ai-tag {
+  display: inline-block; margin-left: 4px; padding: 0 5px; height: 16px; vertical-align: 1px;
+  border-radius: 5px; border: 1px solid var(--border);
+  font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: .04em; color: var(--muted);
+}
+.crew-tag { color: var(--c); }
 
 /* ─── sticky headers + tabs ─────────────────────────────────── */
 .top {
@@ -163,7 +188,7 @@ svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-lef
 .tab-plus svg { width: 20px; height: 20px; }
 .tab.active > span::after {
   content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-  min-width: 56px; width: 100%; height: 4px; border-radius: 9999px; background: var(--blue);
+  min-width: 56px; width: 100%; height: 3px; border-radius: 9999px; background: var(--blue);
 }
 
 /* ─── compose ───────────────────────────────────────────────── */
@@ -178,7 +203,7 @@ svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-lef
 .compose-tools { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 12px; margin-left: -8px; }
 .compose-tools .icons { display: flex; }
 .compose-tools .icon-btn { color: var(--text); opacity: .85; }
-.compose-tools .icon-btn:hover { background: rgba(29, 155, 240, .1); }
+.compose-tools .icon-btn:hover { background: color-mix(in srgb, var(--blue) 12%, transparent); }
 .btn-pill {
   height: 36px; padding: 0 16px; border-radius: 9999px;
   font-weight: 700; font-size: 15px; flex: none;
@@ -186,7 +211,7 @@ svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-lef
 .btn-light { background: var(--light); color: var(--dark-text); }
 .btn-light:hover { background: #d7dbdc; }
 .btn-light:disabled { opacity: .5; cursor: default; }
-.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue { background: var(--blue); color: var(--on-accent); }
 .btn-blue:hover { background: var(--blue-hover); }
 .btn-outline { border: 1px solid #536471; color: var(--text); }
 .btn-outline:hover { background: var(--hover); }
@@ -200,13 +225,13 @@ svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-lef
 }
 .post:hover { background: var(--row-hover); }
 .post.is-new { animation: arrive 1.2s ease-out; }
-@keyframes arrive { from { background: rgba(29, 155, 240, .12); } }
+@keyframes arrive { from { background: color-mix(in srgb, var(--blue) 14%, transparent); } }
 .post-body { flex: 1; min-width: 0; }
 .post-head { display: flex; align-items: flex-start; gap: 4px; }
 .post-head .meta { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .post-head .name { font-weight: 700; color: var(--text); }
 .post-head .dots { margin: -8px -8px -8px 0; color: var(--muted); }
-.post-head .dots:hover { color: var(--blue); background: rgba(29, 155, 240, .1); }
+.post-head .dots:hover { color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
 .replying { color: var(--muted); }
 .post-text { white-space: pre-line; overflow-wrap: anywhere; }
 .post-text b { font-weight: 700; }
@@ -214,8 +239,9 @@ svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-lef
 .kind-tag.veto { color: var(--pink); font-weight: 700; }
 
 .card {
-  margin-top: 12px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  margin-top: 12px; border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
 }
+.post.crew { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--c) 70%, transparent); }
 .card .code {
   padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 14px; line-height: 20px; border-bottom: 1px solid var(--border);
@@ -238,10 +264,10 @@ svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-lef
 .act .ring { width: 34px; height: 34px; border-radius: 9999px; display: grid; place-items: center; transition: background-color .2s, color .2s; }
 .act svg { width: 18.75px; height: 18.75px; }
 .act .n { padding: 0 12px 0 1px; min-width: 1ch; }
-.act.reply:hover { color: var(--blue); } .act.reply:hover .ring { background: rgba(29, 155, 240, .1); }
+.act.reply:hover { color: var(--blue); } .act.reply:hover .ring { background: color-mix(in srgb, var(--blue) 12%, transparent); }
 .act.ok:hover, .act.ok.on { color: var(--green); } .act.ok:hover .ring { background: rgba(0, 186, 124, .1); }
 .act.no:hover, .act.no.on { color: var(--pink); } .act.no:hover .ring { background: rgba(249, 24, 128, .1); }
-.act.view:hover { color: var(--blue); } .act.view:hover .ring { background: rgba(29, 155, 240, .1); }
+.act.view:hover { color: var(--blue); } .act.view:hover .ring { background: color-mix(in srgb, var(--blue) 12%, transparent); }
 .act-right { display: flex; }
 
 .empty { padding: 32px; max-width: 400px; margin: 0 auto; }
@@ -272,6 +298,7 @@ svg.i.verified { width: 18.75px; height: 18.75px; color: var(--blue); margin-lef
 .profile-meta { display: flex; flex-wrap: wrap; gap: 0 12px; color: var(--muted); margin-bottom: 12px; }
 .profile-meta span { display: inline-flex; align-items: center; gap: 4px; }
 .profile-meta svg { width: 18.75px; height: 18.75px; }
+.profile-bio a, .profile-meta a { color: var(--blue); }
 .profile-stats { display: flex; gap: 20px; color: var(--muted); padding-bottom: 12px; }
 .profile-stats b { color: var(--text); }
 
@@ -311,7 +338,7 @@ pre.log { margin: 0; padding: 12px 16px; font: 13px/18px ui-monospace, SFMono-Re
 .search:focus-within svg { color: var(--blue); }
 .search input { flex: 1; border: 0; outline: none; background: none; padding: 0 8px; font-size: 15px; min-width: 0; }
 .search input::placeholder { color: var(--muted); }
-.side-card { border: 1px solid var(--border); border-radius: 16px; margin-bottom: 16px; overflow: hidden; }
+.side-card { border: 1px solid var(--border); border-radius: 20px; margin-bottom: 16px; overflow: hidden; }
 .side-card h2 { font-size: 20px; line-height: 24px; font-weight: 800; margin: 0; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
 .side-card h2 .icon-btn { margin: -6px -6px -6px 0; }
 .side-card .pad { padding: 0 16px 12px; }
@@ -342,6 +369,49 @@ pre.log { margin: 0; padding: 12px 16px; font: 13px/18px ui-monospace, SFMono-Re
 .map text { font: 700 .16px var(--font); fill: var(--muted); }
 .map .dog-body { fill: var(--text); }
 .map .dog-nose { fill: #000; }
+
+/* ─── SLAM map ──────────────────────────────────────────────── */
+.slam { padding: 0 16px 4px; cursor: pointer; }
+.slam.big { padding: 12px 16px; cursor: default; }
+.slam-stage {
+  position: relative; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden;
+  background: #0b0d0f; border: 1px solid var(--border);
+  display: grid; place-items: center;
+}
+.slam-fit { position: relative; max-width: 100%; max-height: 100%; }
+.slam-fit img { display: block; width: 100%; height: 100%; image-rendering: pixelated; filter: invert(1) brightness(.85); }
+.slam-fit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.slam-trail { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; }
+.slam-dog { fill: var(--blue); stroke: #000; }
+.slam-pill {
+  position: absolute; top: 10px; left: 10px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 6px;
+  background: rgba(0, 0, 0, .7); font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--muted);
+}
+.slam-pill i { width: 7px; height: 7px; border-radius: 9999px; background: var(--muted); }
+.slam-pill.on { color: var(--text); }
+.slam-pill.on i { background: #f4212e; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.slam-empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px; padding: 16px; }
+.slam-empty b { font-size: 15px; }
+.slam-empty span { color: var(--muted); font-size: 13px; line-height: 16px; }
+.slam-empty::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, #16191c 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, #16191c 23px 24px);
+}
+.slam-sweep {
+  position: absolute; left: 50%; top: 50%; width: 140%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--blue) 22%, transparent), transparent 22%);
+  border-radius: 50%; animation: sweep 3.2s linear infinite; pointer-events: none;
+}
+@keyframes sweep { to { rotate: 360deg; } }
+.slam-empty > * { position: relative; }
+.slam-caption { color: var(--muted); font-size: 13px; line-height: 16px; padding: 8px 2px 4px; }
+
+.presence { font-size: 13px; line-height: 16px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.presence i { width: 8px; height: 8px; border-radius: 9999px; background: var(--c); flex: none; }
 
 /* ─── floating buttons ──────────────────────────────────────── */
 .fabs { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 14px; z-index: 5; }
@@ -433,10 +503,24 @@ const AGENTS = {
   planner: { name: "Planner", handle: "planner", initial: "P", role: "Plans the route", bio: "Breaks the mission into steps and proposes each move. Every proposal needs Safety's approval." },
   scout:   { name: "Scout",   handle: "scout",   initial: "S", role: "Reads the camera", bio: "Looks at every camera frame Grayson takes and reports what's ahead: open floor, obstacles, people." },
   safety:  { name: "Safety",  handle: "safety",  initial: "!", role: "Can veto", bio: "Checks every proposal for people and obstacles, and can veto any move." },
-  pilot:   { name: "Pilot",   handle: "pilot",   initial: "D", role: "Moves Grayson", bio: "The only agent allowed to move Grayson. Runs look, move, turn, pose, trick and finish." },
+  pilot:   { name: "Pilot",   handle: "pilot",   initial: "Go", role: "Moves Grayson", bio: "The only agent allowed to move Grayson. Runs look, move, turn, pose, trick and finish." },
   scribe:  { name: "Scribe",  handle: "scribe",  initial: "R", role: "Keeps the record", bio: "Checks progress against the mission after each move and keeps the full record." },
   system:  { name: "Grayson", handle: "grayson", initial: "", role: "Robot dog", bio: "Unitree Go2 Air robot dog at the IF Lab. Five agents decide every move I make, and this is where they talk it through." },
 };
+/* The crew: the people around Grayson. Not agents: they comment, they don't vote.
+   photo: drop a square image in ui/img/ and set e.g. photo: "img/arya.jpg". */
+Object.assign(AGENTS, {
+  arya:    { human: true, name: "Arya", handle: "aryakrish44", x: "https://x.com/aryakrish44", initial: "A", role: "Lab manager",
+             where: "At the laptop", link: "https://uoiflab.org", linkText: "uoiflab.org",
+             bio: 'Manager at the IF Lab (<a href="https://uoiflab.org" target="_blank" rel="noopener">uoiflab.org</a>). Runs Grayson from the laptop. Stacking sats between runs. ₿' },
+  dhru:    { human: true, name: "Dhru", handle: "DhruTech", x: "https://x.com/DhruTech", initial: "D", role: "Builds Grayson",
+             where: "Next to Grayson", bio: "Writes Grayson's code, then spots him on the floor. Leg day is non-negotiable. Lidar > cardio. 🏋️" },
+  cameron: { human: true, name: "Cameron", handle: "cameron", initial: "C", role: "Launchpoint content",
+             where: "Filming for Launchpoint", bio: "Making content for Launchpoint. Hangs around the lab with a camera. Dad jokes included at no extra charge. 🎥" },
+  alex:    { human: true, name: "Alex", handle: "alex", initial: "A", role: "Professor",
+             where: "IF Lab", bio: "Professor of Management and Entrepreneurship. Proud of this team." },
+});
+const CREW = ["arya", "dhru", "cameron", "alex"];
 const COUNCIL = ["planner", "scout", "safety", "pilot", "scribe"];
 const DEFAULT_GOAL = "Cross the lab to the far wall, then sit.";
 
@@ -451,35 +535,46 @@ const MISSION = {
 
 /* One event = one post. Same shape a future runs/<ts>-council.jsonl line will have. */
 const SAMPLE_EVENTS = [
-  { id: 1, agent: "system", kind: "mission", text: "", pose: { x: 0.5, y: 2, h: 0 }, step_active: 0 },
+  { id: 1, agent: "arya", kind: "mission", text: "", pose: { x: 0.5, y: 2, h: 0 }, step_active: 0 },
   { id: 2, agent: "planner", kind: "proposal", text: "Plan: look first, then walk forward in short bursts and check position after each one. The far wall should be about 5 m straight ahead.", votes: [["safety", "yes"], ["scout", "yes"]] },
   { id: 3, agent: "safety", kind: "approval", reply_to: 2, text: "Approved. Keep each burst to 2 s or less until Scout has seen the whole floor. Someone is standing near the door on the left." },
-  { id: 4, agent: "pilot", kind: "action", text: "Taking a look before we move.", action: { tool: "look", args: {}, result: "Frame captured, heading 0°", frame: "Open floor ahead. A chair about 1.5 m out, slightly right of centre." } },
-  { id: 5, agent: "scout", kind: "finding", reply_to: 4, text: "Floor is clear for about 1.4 m. Then there's a <b>chair dead ahead</b>. Far wall visible behind it. Person on the left near the door, not moving.", step_done: 0, step_active: 1 },
-  { id: 6, agent: "planner", kind: "proposal", reply_to: 5, text: "Walk up to the chair first, then decide which side to pass on once we can see around it.", votes: [["safety", "yes"]] },
-  { id: 7, agent: "pilot", kind: "action", text: "Moving forward.", action: { tool: "move", args: { direction: "forward", seconds: 2 }, result: "Moved 0.55 m. 0.55 m from start." }, pose: { x: 1.05, y: 2, h: 0 } },
-  { id: 8, agent: "pilot", kind: "action", text: "Again.", action: { tool: "move", args: { direction: "forward", seconds: 2 }, result: "Moved 0.58 m. 1.13 m from start." }, pose: { x: 1.63, y: 2, h: 0 } },
-  { id: 9, agent: "pilot", kind: "action", text: "One more.", action: { tool: "move", args: { direction: "forward", seconds: 2 }, result: "Moved 0.04 m. Blocked.", ok: false }, pose: { x: 1.67, y: 2, h: 0 } },
-  { id: 10, agent: "scribe", kind: "check", reply_to: 9, text: "Only 0.04 m on that last move. Grayson's obstacle avoidance is holding him back, so we're at the chair.", step_done: 1, step_active: 2 },
-  { id: 11, agent: "planner", kind: "proposal", text: "Sidestep <b>left</b> for 2 s to clear the chair, then carry on forward.", votes: [["safety", "no"], ["scout", "yes"]] },
-  { id: 12, agent: "safety", kind: "objection", reply_to: 11, text: "Vetoed. Left puts us within about 1 m of the person by the door. Go right instead." },
-  { id: 13, agent: "pilot", kind: "action", text: "Checking the right side before we commit.", action: { tool: "look", args: { turn_first: 45 }, result: "Turned 44° first. Heading 44°.", frame: "Clear floor to the right of the chair, about 2 m deep." }, pose: { x: 1.67, y: 2, h: 44 } },
-  { id: 14, agent: "scout", kind: "finding", reply_to: 13, text: "Right side is clear. Nothing within 2 m." },
-  { id: 15, agent: "planner", kind: "proposal", reply_to: 12, text: "Revised plan: face forward again, sidestep <b>right</b> 2 s, then continue forward.", votes: [["safety", "yes"], ["scout", "yes"]] },
-  { id: 16, agent: "pilot", kind: "action", text: "Squaring up.", action: { tool: "turn", args: { degrees: -44 }, result: "Turned −43°. Heading 1°." }, pose: { x: 1.67, y: 2, h: 1 } },
-  { id: 17, agent: "pilot", kind: "action", text: "Sidestepping right.", action: { tool: "move", args: { direction: "right", seconds: 2 }, result: "Moved 0.52 m. 1.29 m from start." }, pose: { x: 1.68, y: 2.52, h: 1 } },
-  { id: 18, agent: "pilot", kind: "action", text: "Forward, past the chair.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.86 m. 2.07 m from start." }, pose: { x: 2.54, y: 2.55, h: 3 } },
-  { id: 19, agent: "scribe", kind: "check", reply_to: 18, text: "We're past the chair. 2.1 m covered, about 3.5 m to go. The heading has drifted 3° right.", step_done: 2, step_active: 3 },
-  { id: 20, agent: "pilot", kind: "action", text: "Keep going.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.88 m. 2.92 m from start." }, pose: { x: 3.42, y: 2.6, h: 6 } },
-  { id: 21, agent: "pilot", kind: "action", text: "Looking ahead.", action: { tool: "look", args: {}, result: "Frame captured, heading 6°.", frame: "Far wall about 2 m away. Whiteboard slightly left of centre." } },
-  { id: 22, agent: "scout", kind: "finding", reply_to: 21, text: "Far wall is about 2 m out. We're angled about 6° right of it." },
-  { id: 23, agent: "pilot", kind: "action", text: "Correcting the drift.", action: { tool: "turn", args: { degrees: -6 }, result: "Turned −5°. Heading 1°." }, pose: { x: 3.42, y: 2.6, h: 1 } },
-  { id: 24, agent: "pilot", kind: "action", text: "Forward.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.87 m. 3.75 m from start." }, pose: { x: 4.29, y: 2.4, h: 1 } },
-  { id: 25, agent: "pilot", kind: "action", text: "Last stretch.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.84 m. 4.55 m from start." }, pose: { x: 5.13, y: 2.25, h: 1 } },
-  { id: 26, agent: "safety", kind: "check", reply_to: 25, text: "Wall is about 0.4 m ahead. <b>No more forward moves.</b>", step_done: 3, step_active: 4 },
-  { id: 27, agent: "planner", kind: "proposal", reply_to: 26, text: "We're at the far wall. Last step of the mission: sit.", votes: [["safety", "yes"], ["scribe", "yes"]] },
-  { id: 28, agent: "pilot", kind: "action", text: "Sitting.", action: { tool: "trick", args: { name: "sit" }, result: "Sitting." } },
-  { id: 29, agent: "scribe", kind: "summary", text: "<b>Mission complete.</b> 5.2 m walked, 14 actions, blocked once by the chair. One plan was vetoed (left sidestep, person nearby) and replaced. Full record saved.", step_done: 4 },
+  { id: 4, agent: "dhru", kind: "comment", text: "In position next to him. Floor's clear apart from the chair. Also hit a squat PR this morning, unrelated but you should know." },
+  { id: 5, agent: "pilot", kind: "action", text: "Taking a look before we move.", action: { tool: "look", args: {}, result: "Frame captured, heading 0°", frame: "Open floor ahead. A chair about 1.5 m out, slightly right of centre." } },
+  { id: 6, agent: "scout", kind: "finding", reply_to: 5, text: "Floor is clear for about 1.4 m. Then there's a <b>chair dead ahead</b>. Far wall visible behind it. Person on the left near the door, not moving.", step_done: 0, step_active: 1 },
+  { id: 7, agent: "cameron", kind: "comment", reply_to: 6, text: "A chair dead ahead? Sounds like Grayson's about to have a real <i>sit</i>-uation on his hands." },
+  { id: 8, agent: "planner", kind: "proposal", reply_to: 6, text: "Walk up to the chair first, then decide which side to pass on once we can see around it.", votes: [["safety", "yes"]] },
+  { id: 9, agent: "pilot", kind: "action", text: "Moving forward.", action: { tool: "move", args: { direction: "forward", seconds: 2 }, result: "Moved 0.55 m. 0.55 m from start." }, pose: { x: 1.05, y: 2, h: 0 } },
+  { id: 10, agent: "pilot", kind: "action", text: "Again.", action: { tool: "move", args: { direction: "forward", seconds: 2 }, result: "Moved 0.58 m. 1.13 m from start." }, pose: { x: 1.63, y: 2, h: 0 } },
+  { id: 11, agent: "pilot", kind: "action", text: "One more.", action: { tool: "move", args: { direction: "forward", seconds: 2 }, result: "Moved 0.04 m. Blocked.", ok: false }, pose: { x: 1.67, y: 2, h: 0 } },
+  { id: 12, agent: "dhru", kind: "comment", reply_to: 11, text: "He's fine, I'm right here. Avoidance stopped him about 30 cm off the chair. Cleaner lockout than half the people at my gym." },
+  { id: 13, agent: "scribe", kind: "check", reply_to: 11, text: "Only 0.04 m on that last move. Grayson's obstacle avoidance is holding him back, so we're at the chair.", step_done: 1, step_active: 2 },
+  { id: 14, agent: "planner", kind: "proposal", text: "Sidestep <b>left</b> for 2 s to clear the chair, then carry on forward.", votes: [["safety", "no"], ["scout", "yes"]] },
+  { id: 15, agent: "safety", kind: "objection", reply_to: 14, text: "Vetoed. Left puts us within about 1 m of the person by the door. Go right instead." },
+  { id: 16, agent: "alex", kind: "comment", reply_to: 15, text: "Good call, Safety. That's the process working." },
+  { id: 17, agent: "pilot", kind: "action", text: "Checking the right side before we commit.", action: { tool: "look", args: { turn_first: 45 }, result: "Turned 44° first. Heading 44°.", frame: "Clear floor to the right of the chair, about 2 m deep." }, pose: { x: 1.67, y: 2, h: 44 } },
+  { id: 18, agent: "scout", kind: "finding", reply_to: 17, text: "Right side is clear. Nothing within 2 m." },
+  { id: 19, agent: "planner", kind: "proposal", reply_to: 15, text: "Revised plan: face forward again, sidestep <b>right</b> 2 s, then continue forward.", votes: [["safety", "yes"], ["scout", "yes"]] },
+  { id: 20, agent: "pilot", kind: "action", text: "Squaring up.", action: { tool: "turn", args: { degrees: -44 }, result: "Turned −43°. Heading 1°." }, pose: { x: 1.67, y: 2, h: 1 } },
+  { id: 21, agent: "pilot", kind: "action", text: "Sidestepping right.", action: { tool: "move", args: { direction: "right", seconds: 2 }, result: "Moved 0.52 m. 1.29 m from start." }, pose: { x: 1.68, y: 2.52, h: 1 } },
+  { id: 22, agent: "pilot", kind: "action", text: "Forward, past the chair.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.86 m. 2.07 m from start." }, pose: { x: 2.54, y: 2.55, h: 3 } },
+  { id: 23, agent: "scribe", kind: "check", reply_to: 22, text: "We're past the chair. 2.1 m covered, about 3.5 m to go. The heading has drifted 3° right.", step_done: 2, step_active: 3 },
+  { id: 24, agent: "arya", kind: "comment", reply_to: 23, text: "From the laptop: 3° of drift and holding. Honestly less volatile than BTC this week." },
+  { id: 25, agent: "pilot", kind: "action", text: "Keep going.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.88 m. 2.92 m from start." }, pose: { x: 3.42, y: 2.6, h: 6 } },
+  { id: 26, agent: "pilot", kind: "action", text: "Looking ahead.", action: { tool: "look", args: {}, result: "Frame captured, heading 6°.", frame: "Far wall about 2 m away. Whiteboard slightly left of centre." } },
+  { id: 27, agent: "scout", kind: "finding", reply_to: 26, text: "Far wall is about 2 m out. We're angled about 6° right of it." },
+  { id: 28, agent: "pilot", kind: "action", text: "Correcting the drift.", action: { tool: "turn", args: { degrees: -6 }, result: "Turned −5°. Heading 1°." }, pose: { x: 3.42, y: 2.6, h: 1 } },
+  { id: 29, agent: "cameron", kind: "comment", reply_to: 28, text: "Got that on camera. Love to see Grayson turning things around." },
+  { id: 30, agent: "pilot", kind: "action", text: "Forward.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.87 m. 3.75 m from start." }, pose: { x: 4.29, y: 2.4, h: 1 } },
+  { id: 31, agent: "pilot", kind: "action", text: "Last stretch.", action: { tool: "move", args: { direction: "forward", seconds: 3 }, result: "Moved 0.84 m. 4.55 m from start." }, pose: { x: 5.13, y: 2.25, h: 1 } },
+  { id: 32, agent: "safety", kind: "check", reply_to: 31, text: "Wall is about 0.4 m ahead. <b>No more forward moves.</b>", step_done: 3, step_active: 4 },
+  { id: 33, agent: "dhru", kind: "comment", reply_to: 32, text: "Confirming from the floor: about 40 cm to the wall. Stopped clean." },
+  { id: 34, agent: "planner", kind: "proposal", reply_to: 32, text: "We're at the far wall. Last step of the mission: sit.", votes: [["safety", "yes"], ["scribe", "yes"]] },
+  { id: 35, agent: "pilot", kind: "action", text: "Sitting.", action: { tool: "trick", args: { name: "sit" }, result: "Sitting." } },
+  { id: 36, agent: "scribe", kind: "summary", text: "<b>Mission complete.</b> 5.2 m walked, 14 actions, blocked once by the chair. One plan was vetoed (left sidestep, person nearby) and replaced. Full record saved.", step_done: 4 },
+  { id: 37, agent: "alex", kind: "comment", reply_to: 36, text: "Excellent work, everyone. Proud of this team." },
+  { id: 38, agent: "cameron", kind: "comment", reply_to: 36, text: "I'd tell you a joke about the lidar, but it'd go right over Grayson's head. Anything above 0.55 m does." },
+  { id: 39, agent: "arya", kind: "comment", reply_to: 37, text: "Run's saved on the laptop. 1 for 1 today. Stacking wins like sats." },
+  { id: 40, agent: "dhru", kind: "comment", text: "Grayson's on the charger. I'm on a protein shake. Same thing really." },
 ];
 
 /* ─── state ─────────────────────────────────────────────────── */
@@ -498,11 +593,14 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const strip = (h) => h.replace(/<[^>]+>/g, "");
 
 /* ─── components ────────────────────────────────────────────── */
+const isBot = (k) => !AGENTS[k].human && k !== "system";
 function Avatar(key, size = "") {
-  const inner = key === "system" ? `<img src="img/grayson-avatar.jpg" alt="">` : AGENTS[key].initial;
-  return `<div class="av ${size}" data-agent="${key}" aria-hidden="true">${inner}</div>`;
+  const a = AGENTS[key];
+  const photo = key === "system" ? "img/grayson-avatar.jpg" : a.photo;
+  const inner = photo ? `<img src="${photo}" alt="">` : a.initial;
+  return `<div class="av ${size}${isBot(key) ? " bot" : ""}" data-agent="${key}" aria-hidden="true">${inner}</div>`;
 }
-const Verified = () => icon("check", "verified");
+const Verified = (k) => icon("check", `verified${k === "system" ? " gold" : ""}`) + (k && isBot(k) ? `<span class="ai-tag">AI</span>` : "");
 
 function ago(at) {
   const s = Math.max(0, Math.round((Date.now() - at) / 1000));
@@ -519,17 +617,17 @@ function counts(ev) {
   };
 }
 
-const KIND = { mission: "", proposal: "Proposal", check: "Check", objection: "Veto", approval: "Approved", action: "Action", finding: "Report", summary: "Summary" };
+const KIND = { mission: "", comment: "", proposal: "Proposal", check: "Check", objection: "Veto", approval: "Approved", action: "Action", finding: "Report", summary: "Summary" };
 
 function Post(ev) {
   const a = AGENTS[ev.agent];
   const parent = ev.reply_to && S.byId[ev.reply_to];
   const c = counts(ev);
-  let h = `<article class="post${ev.id === S.newestId ? " is-new" : ""}" data-id="${ev.id}">
+  let h = `<article class="post${ev.id === S.newestId ? " is-new" : ""}${a.human ? " crew" : ""}" data-id="${ev.id}" data-agent="${ev.agent}">
     <a data-profile="${ev.agent}" aria-label="${a.name}">${Avatar(ev.agent)}</a>
     <div class="post-body">
       <div class="post-head">
-        <div class="meta"><a class="name" data-profile="${ev.agent}">${a.name}</a>${Verified()}
+        <div class="meta"><a class="name" data-profile="${ev.agent}">${a.name}</a>${Verified(ev.agent)}
           <span class="muted"> @${a.handle} · <time data-at="${ev._at}">${ago(ev._at)}</time></span>${KIND[ev.kind] ? `<span class="kind-tag${ev.kind === "objection" ? " veto" : ""}"> · ${KIND[ev.kind]}</span>` : ""}</div>
         <button class="icon-btn dots" aria-label="More">${icon("dots")}</button>
       </div>`;
@@ -543,7 +641,7 @@ function Post(ev) {
       <div class="result${ev.action.ok === false ? " bad" : ""}">${esc(ev.action.result)}</div></div>`;
   } else if (parent && (ev.kind === "objection" || ev.kind === "approval")) {
     const pa = AGENTS[parent.agent];
-    h += `<div class="card quote"><div class="qhead">${Avatar(parent.agent, "s20")}<b>${pa.name}</b>${Verified()}<span class="muted">@${pa.handle}</span></div>${parent.text}</div>`;
+    h += `<div class="card quote"><div class="qhead">${Avatar(parent.agent, "s20")}<b>${pa.name}</b>${Verified(parent.agent)}<span class="muted">@${pa.handle}</span></div>${parent.text}</div>`;
   }
   h += `<div class="actions">
       <span class="act reply" title="Replies"><span class="ring">${icon("reply")}</span><span class="n">${c.replies || ""}</span></span>
@@ -560,7 +658,7 @@ function PinnedVideo() {
   const a = AGENTS.system;
   return `<div class="pinned"><span>${solid("pinfill")}</span><span>Pinned</span></div>
   <article class="post"><a data-profile="system">${Avatar("system")}</a><div class="post-body">
-    <div class="post-head"><div class="meta"><a class="name" data-profile="system">${a.name}</a>${Verified()}<span class="muted"> @${a.handle}</span></div>
+    <div class="post-head"><div class="meta"><a class="name" data-profile="system">${a.name}</a>${Verified("system")}<span class="muted"> @${a.handle}</span></div>
       <button class="icon-btn dots" aria-label="More">${icon("dots")}</button></div>
     <div class="post-text">Hi, I'm Grayson. Here's me out for a walk before the council took over. 🐾</div>
     <div class="card"><div class="video"><iframe src="${VIDEO.src}" title="Grayson the robot dog on Vimeo" loading="lazy"
@@ -583,6 +681,42 @@ function Tabs(items, active, bordered, plus) {
 function TitleBar(title, sub, withBack) {
   return `<div class="title-bar">${withBack ? `<button class="icon-btn back" data-go="home" aria-label="Back">${icon("back")}</button>` : ""}
     <div style="flex:1;min-width:0"><h2>${title}</h2>${sub ? `<div class="sub">${sub}</div>` : ""}</div></div>`;
+}
+
+/* ─── SLAM map ─────────────────────────────────────────────────
+   Filled by ui/live_server.py's "slam" events: grid.png from the newest
+   runs/*.slam/ or runs/*.map/, its metadata (odom frame, north up), the
+   trajectory and the latest pose. Until one arrives the panel waits. */
+const SLAM = { snap: null, base: "" };
+
+function SlamPanel(big = false) {
+  const sn = SLAM.snap;
+  const live = !!sn;
+  let inner;
+  if (!live) {
+    inner = `<div class="slam-empty"><div class="slam-sweep"></div><b>Waiting for SLAM</b>
+      <span>${LIVE ? "The live map appears here as soon as the mapping run writes its first grid." : "The live SLAM map shows here during a real run."}</span></div>`;
+  } else {
+    const m = sn.meta, W = m.width, H = m.height;
+    const px = (x, y) => [((x - m.origin_xy[0]) / m.resolution).toFixed(2), (H - (y - m.origin_xy[1]) / m.resolution).toFixed(2)];
+    const pose = SLAM.livePose || sn.pose;
+    const sw = Math.max(W, H) / 120;
+    let ov = "";
+    if (sn.trail?.length > 1) ov += `<polyline class="slam-trail" stroke-width="${sw.toFixed(2)}" points="${sn.trail.map(([x, y]) => px(x, y).join(",")).join(" ")}"/>`;
+    if (pose) {
+      const [cx, cy] = px(pose.x, pose.y), r = sw * 3.2;
+      const rot = pose.yaw == null ? 0 : -(pose.yaw * 180) / Math.PI;
+      ov += `<g transform="translate(${cx} ${cy}) rotate(${rot.toFixed(1)})"><path class="slam-dog" stroke-width="${(sw / 2).toFixed(2)}" d="M${r * 1.4} 0 L${-r} ${r} L${-r * .5} 0 L${-r} ${-r} Z"/></g>`;
+    }
+    // fit the grid's own aspect inside the 3:2 stage
+    const fit = W / H > 1.5 ? "width:100%" : "height:100%";
+    inner = `<div class="slam-fit" style="aspect-ratio:${W}/${H};${fit}"><img src="${SLAM.base}${sn.grid}" alt="SLAM occupancy grid">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${ov}</svg></div>`;
+  }
+  const cap = live ? `${esc(sn.name)} · ${(sn.meta.width * sn.meta.resolution).toFixed(1)} × ${(sn.meta.height * sn.meta.resolution).toFixed(1)} m · updated <time data-at="${sn.updated * 1000}">${ago(sn.updated * 1000)}</time> ago` : "";
+  return `<div class="slam${big ? " big" : ""}"${big ? "" : ' data-go="map"'}><div class="slam-stage">
+    <span class="slam-pill${live ? " on" : ""}"><i></i>${live ? "LIVE · SLAM" : "SLAM · OFFLINE"}</span>${inner}</div>
+    ${cap ? `<div class="slam-caption">${cap}</div>` : ""}</div>`;
 }
 
 function MapSvg() {
@@ -616,7 +750,7 @@ function status() {
 /* ─── left nav ──────────────────────────────────────────────── */
 const NAV = [
   ["home", "Home", "home"], ["explore", "Explore", "search"], ["notifications", "Notifications", "bell"],
-  ["agents", "Agents", "agents"], ["map", "Map", "pin"], ["log", "Log", "log"], ["more", "More", "more"],
+  ["agents", "People", "agents"], ["map", "Map", "pin"], ["log", "Log", "log"], ["more", "More", "more"],
 ];
 function renderNav() {
   const cur = S.view.name;
@@ -629,8 +763,8 @@ function renderNav() {
       return `<a class="nav-item${active ? " active" : ""}" data-go="${k}" aria-label="${label}"><span><span class="nav-icon">${glyph}${badge}</span><span class="label">${label}</span></span></a>`;
     }).join("")}</nav>
     <button class="btn-post-big" data-go="home" data-focus="compose" aria-label="New mission"><span class="txt">New mission</span>${icon("feather")}</button>
-    <button class="account" data-profile="system">${Avatar("system")}
-      <div class="who"><div class="bold">${AGENTS.system.name}</div><div class="muted">@${AGENTS.system.handle}</div></div>
+    <button class="account" data-profile="arya">${Avatar("arya")}
+      <div class="who"><div class="bold">${AGENTS.arya.name}</div><div class="muted">@${AGENTS.arya.handle}</div></div>
       <span class="acc-dots">${icon("dots")}</span></button>`;
 }
 
@@ -651,34 +785,40 @@ function renderSide() {
           <div class="news-meta">${who.length ? `<span class="stack">${who.map((k) => Avatar(k, "s20")).join("")}</span>` : ""}
           <span>${stepLabel[S.stepStatus[i]]} · ${posts.length} post${posts.length === 1 ? "" : "s"}</span></div></div>`;
       }).join("")}</section>`}
-    <section class="side-card"><h2>Where Grayson is</h2>
-      <div class="map-box" data-go="map">${MapSvg()}</div>
-      ${[["Distance to goal", st.goal], ["Heading", st.heading], ["Walked so far", st.walked]].map(([m, v]) =>
+    <section class="side-card" id="slam-card"><h2>Where Grayson is</h2>
+      ${SlamPanel()}
+      ${[["Heading", st.heading], ["Walked so far", st.walked]].map(([m, v]) =>
         `<div class="side-item trend" data-go="map"><div><div class="meta">Status · ${m}</div><div class="val">${v}</div></div><button class="icon-btn" aria-label="More">${icon("dots")}</button></div>`).join("")}
-      <a class="show-more" data-go="map">Show more</a></section>
+      <a class="show-more" data-go="map">Open the map</a></section>
+    <section class="side-card"><h2>In the lab</h2>
+      ${CREW.map((k) => `<div class="row" data-profile="${k}">${Avatar(k)}
+        <div class="who"><div class="bold">${AGENTS[k].name}${Verified(k)}</div><div class="presence" data-agent="${k}"><i></i>${AGENTS[k].where}</div></div>
+        <button class="btn-pill btn-light btn-sm" data-profile="${k}">View</button></div>`).join("")}</section>
     <section class="side-card"><h2>The council</h2>
       ${COUNCIL.slice(0, 3).map((k) => `<div class="row" data-profile="${k}">${Avatar(k)}
-        <div class="who"><div class="bold">${AGENTS[k].name}${Verified()}</div><div class="muted">@${AGENTS[k].handle}</div></div>
+        <div class="who"><div class="bold">${AGENTS[k].name}${Verified(k)}</div><div class="muted">@${AGENTS[k].handle}</div></div>
         <button class="btn-pill btn-light btn-sm" data-profile="${k}">View</button></div>`).join("")}
       <a class="show-more" data-go="agents">Show more</a></section>
-    <div class="side-foot"><span>IF Lab</span><span>Grayson, a Unitree Go2 Air</span><span>${LIVE ? `Live · ${esc(LIVE_STATE.status)}` : "Sample mission, not live"}</span></div>`;
+    <div class="side-foot"><span><a href="https://uoiflab.org" target="_blank" rel="noopener">IF Lab</a></span><span>Grayson, a Unitree Go2 Air</span><span>${LIVE ? `Live · ${esc(LIVE_STATE.status)}` : "Sample mission, not live"}</span></div>`;
 }
 
 /* ─── views ─────────────────────────────────────────────────── */
 const VIEWS = {
   home() {
-    return `<div class="top">${Tabs([["live", "Live"], ["decisions", "Decisions"]], S.view.tab || "live", false, true)}</div>
-      <div class="compose">${Avatar("system")}<div class="compose-body">
+    return `<div class="top">${Tabs([["live", "Live"], ["decisions", "Decisions"], ["crew", "Crew"]], S.view.tab || "live", false, true)}</div>
+      <div class="compose">${Avatar("arya")}<div class="compose-body">
         <textarea id="compose" rows="1" placeholder="Give Grayson a new mission…" maxlength="200"></textarea>
         <div class="compose-tools"><div class="icons">
           ${["image", "gif", "poll", "emoji", "sched", "pin", "flag"].map((n) => `<button class="icon-btn" aria-label="${n}" tabindex="-1">${icon(n)}</button>`).join("")}
-        </div><button class="btn-pill btn-light" id="compose-post" disabled>Post</button></div></div></div>
+        </div><button class="btn-pill btn-light" id="compose-post" disabled>Bark</button></div></div></div>
       <div id="list"></div>`;
   },
   homeList() {
     const decisions = ["proposal", "objection", "approval", "summary", "mission"];
-    const evs = S.view.tab === "decisions" ? S.shown.filter((e) => decisions.includes(e.kind)) : S.shown;
-    return PostList(evs, "Nothing yet", "Posts from the council show up here as the mission runs.");
+    const tab = S.view.tab || "live";
+    const evs = tab === "decisions" ? S.shown.filter((e) => decisions.includes(e.kind))
+      : tab === "crew" ? S.shown.filter((e) => AGENTS[e.agent].human) : S.shown;
+    return PostList(evs, "Nothing yet", tab === "crew" ? "Dhru, Arya, Cameron and Alex chime in here." : "Posts from the council show up here as the mission runs.");
   },
 
   explore() {
@@ -708,10 +848,13 @@ const VIEWS = {
   },
 
   agents() {
-    return `<div class="top">${TitleBar("Agents", "5 on the council")}</div>
-      ${["system", ...COUNCIL].map((k) => `<div class="row" data-profile="${k}" style="align-items:flex-start">${Avatar(k)}
-        <div class="who"><div class="bold">${AGENTS[k].name}${Verified()}</div><div class="muted">@${AGENTS[k].handle}</div><div class="bio">${AGENTS[k].bio}</div></div>
-        <button class="btn-pill btn-light btn-sm" data-profile="${k}">View</button></div>`).join("")}`;
+    const row = (k) => `<div class="row" data-profile="${k}" style="align-items:flex-start">${Avatar(k)}
+        <div class="who"><div class="bold">${AGENTS[k].name}${Verified(k)}</div><div class="muted">@${AGENTS[k].handle}${AGENTS[k].where ? ` · ${AGENTS[k].where}` : ""}</div><div class="bio">${AGENTS[k].bio}</div></div>
+        <button class="btn-pill btn-light btn-sm" data-profile="${k}">View</button></div>`;
+    return `<div class="top">${TitleBar("People", `${CREW.length} in the lab · ${COUNCIL.length} agents on the council`)}</div>
+      ${row("system")}
+      <h3 class="section-title">The crew</h3>${CREW.map(row).join("")}
+      <h3 class="section-title">The council</h3>${COUNCIL.map(row).join("")}`;
   },
 
   profile() {
@@ -721,16 +864,19 @@ const VIEWS = {
     return `<div class="top">${TitleBar(a.name, `${mine.length} post${mine.length === 1 ? "" : "s"}`, true)}</div>
       <div data-agent="${k}"><div class="banner${k === "system" ? " photo" : ""}"></div></div>
       <div class="profile-top"><div class="profile-row">${Avatar(k, "s134")}
-        <button class="btn-pill btn-outline">Following</button></div>
-        <div class="profile-name">${a.name}<span class="role-pill">${Verified()}${a.role}</span></div>
+        ${a.x ? `<a class="btn-pill btn-outline" style="display:inline-flex;align-items:center" href="${a.x}" target="_blank" rel="noopener">View on X</a>` : `<button class="btn-pill btn-outline">Following</button>`}</div>
+        <div class="profile-name">${a.name}<span class="role-pill">${Verified(k)}${a.role}</span></div>
         <div class="muted">@${a.handle}</div>
         <p class="profile-bio">${a.bio}</p>
-        <div class="profile-meta">${k === "system" ? `<span>${icon("pin")}IF Lab</span>` : `<span>${icon("cpu")}claude-haiku-5-5</span>`}${k === "pilot" ? `<span>${icon("tool")}look, move, turn, pose, trick</span>` : ""}<span>${icon("cal")}Joined November 2026</span></div>
+        <div class="profile-meta">${a.human
+            ? `<span>${icon("pin")}${a.where}</span>${a.link ? `<span>${icon("share")}<a href="${a.link}" target="_blank" rel="noopener">${a.linkText}</a></span>` : ""}`
+            : k === "system" ? `<span>${icon("pin")}IF Lab</span>` : `<span>${icon("cpu")}claude-haiku-5-5</span>`}${k === "pilot" ? `<span>${icon("tool")}look, move, turn, pose, trick</span>` : ""}<span>${icon("cal")}Joined November 2026</span></div>
         <div class="profile-stats">${k === "system"
-          ? `<span><b>1</b> Mission</span><span><b>${COUNCIL.length}</b> Agents</span>`
+          ? `<span><b>1</b> Mission</span><span><b>${COUNCIL.length}</b> Agents</span><span><b>${CREW.length}</b> Crew</span>`
+          : a.human ? `<span><b>${mine.length}</b> Posts</span><span><b>${mine.filter((e) => e.reply_to).length}</b> Replies</span>`
           : `<span><b>${given.filter((v) => v[1] === "yes").length}</b> Approvals</span><span><b>${given.filter((v) => v[1] === "no").length}</b> Vetoes</span>`}</div>
       </div>
-      ${Tabs([["posts", "Posts"], ["replies", "Replies"], ["actions", "Actions"]], S.view.tab || "posts", true)}
+      ${Tabs(a.human ? [["posts", "Posts"], ["replies", "Replies"]] : [["posts", "Posts"], ["replies", "Replies"], ["actions", "Actions"]], S.view.tab || "posts", true)}
       <div id="list"></div>`;
   },
   profileList() {
@@ -744,11 +890,11 @@ const VIEWS = {
   },
 
   map() {
-    return `<div class="top">${TitleBar("Map", "Position from Grayson's odometry", true)}</div><div id="list"></div>`;
+    return `<div class="top">${TitleBar("Map", "Live SLAM map, and the path from Grayson's odometry", true)}</div><div id="list"></div>`;
   },
   mapList() {
     const st = status();
-    return `<div style="padding:12px 16px">${MapSvg()}</div>
+    return `${SlamPanel(true)}<h3 class="section-title">Path from odometry</h3><div style="padding:0 16px 12px">${MapSvg()}</div>
       ${[["Distance to goal", st.goal], ["Heading", st.heading], ["Walked so far", st.walked], ["Actions taken", st.actions]].map(([m, v]) =>
         `<div class="side-item trend" style="cursor:default"><div><div class="meta">Status · ${m}</div><div class="val">${v}</div></div></div>`).join("")}`;
   },
@@ -808,7 +954,7 @@ function schedule(ms) {
 
 function post(src) {
   const ev = { ...src, _at: Date.now(), _step: S.step };
-  if (ev.kind === "mission" && !ev.text) ev.text = `New mission: <b>${esc(MISSION.goal)}</b>\nObstacle avoidance on. 150 steps max.`;
+  if (ev.kind === "mission" && !ev.text) ev.text = `New mission for <a data-profile="system">@grayson</a>: <b>${esc(MISSION.goal)}</b>\nObstacle avoidance on. 150 steps max.`;
   if (ev.step_active != null) { S.stepStatus[ev.step_active] = "active"; S.step = ev._step = ev.step_active; }
   if (ev.step_done != null) S.stepStatus[ev.step_done] = "done";
   if (ev.action) S.actions++;
@@ -883,6 +1029,7 @@ const LIVE_STATE = { es: null, nextId: 1, origin: null, yaw0: 0, status: "connec
 
 function liveReset(file) {
   Object.assign(LIVE_STATE, { nextId: 1, origin: null, yaw0: 0, file });
+  Object.assign(CREW_STATE, { i: {}, since: 0 });
   MISSION.goal = "Waiting for the agent to start…";
   MISSION.steps = [];
   Object.assign(S, { shown: [], byId: {}, log: [], i: 0, path: [], walked: 0, actions: 0, step: 0, unread: 0, newestId: null, stepStatus: [] });
@@ -893,6 +1040,7 @@ function livePose(row, which = "pose") {
   const p = row[which] || row.pose;
   if (!Array.isArray(p) || p.length < 2) return undefined;
   const L = LIVE_STATE;
+  SLAM.livePose = { x: p[0], y: p[1], yaw: row.yaw_rad ?? SLAM.livePose?.yaw ?? null };
   if (!L.origin) {
     L.origin = [p[0], p[1]];
     // heading_deg is clockwise from the start direction; yaw_rad is the dog's CCW world yaw.
@@ -913,7 +1061,7 @@ function liveRow(row) {
     MISSION.goal = row.goal || "(no goal)";
     const bits = [row.model && `Model ${esc(row.model)}`, row.avoid != null && `obstacle avoidance ${row.avoid ? "on" : "off"}`,
                   row.speed && `speed ${row.speed}`].filter(Boolean).join(" · ");
-    out.push({ id: id(), agent: "system", kind: "mission", text: `New mission: <b>${esc(MISSION.goal)}</b>${bits ? "\n" + bits : ""}`,
+    out.push({ id: id(), agent: "arya", kind: "mission", text: `New mission for <a data-profile="system">@grayson</a>: <b>${esc(MISSION.goal)}</b>${bits ? "\n" + bits : ""}`,
                pose: livePose({ pose: row.start_pos, heading_deg: 0 }) });
   } else if (row.event === "end") {
     out.push({ id: id(), agent: "scribe", kind: "summary", text: `<b>Run over.</b> ${esc(row.why || "")}\n${S.actions} actions, ${S.walked.toFixed(1)} m walked.` });
@@ -940,8 +1088,72 @@ function liveRow(row) {
   } else if (row.text || row.event) {
     out.push({ id: id(), agent: "scribe", kind: "check", text: esc(row.text || row.event) });
   }
-  for (const ev of out) { if (ev.pose === undefined) delete ev.pose; post(ev); }
+  for (const ev of out) { if (ev.pose === undefined) delete ev.pose; post(ev); crewReact(ev, row); }
   S.log = S.log || []; S.log.push(row);
+}
+
+/* ─── the crew, live ──────────────────────────────────────────
+   A real run has no human posts in its log, so the crew chimes in on cue:
+   the mission starting, Grayson getting blocked, the Scout's reports, the
+   run ending, and now and then in between. Lines rotate so nothing repeats
+   until a pool runs out. Edit the pools freely. */
+const CREW_LINES = {
+  start: [
+    ["alex", "Great to see this underway. Good luck, team."],
+    ["dhru", "In position next to him. Spotter mode on."],
+    ["arya", "Mission's live from the laptop. Logs are rolling."],
+    ["cameron", "Camera's rolling for Launchpoint. Grayson, this is your moment. Don't paws now."],
+  ],
+  blocked: [
+    ["dhru", "He's fine, I'm right here. Avoidance did its job."],
+    ["cameron", "Grayson's been stopped more times than a speed bump. At least he's consistent."],
+    ["dhru", "Spotting him like a heavy bench. All good, he just needed a rep to reset."],
+    ["arya", "Seeing it on the laptop too. Buying the dip, he'll find a way round."],
+    ["cameron", "That wall really put its foot down. Grayson has four, so it's an unfair fight."],
+  ],
+  finding: [
+    ["cameron", "Grayson's got a great eye for detail. Must be all that lidar-ature he reads."],
+    ["dhru", "Can confirm from the floor, that matches what I see."],
+    ["arya", "Detections are coming through clean on the laptop."],
+  ],
+  idle: [
+    ["arya", "Laptop check: everything's streaming. Steadier than BTC this week."],
+    ["dhru", "Looking good from down here. Smooth gait, solid form."],
+    ["cameron", "What do you call a robot dog that's always on time? Punctu-paw. I'll see myself out."],
+    ["alex", "Steady progress. Nice work."],
+    ["dhru", "Watching his step count go up. Making me want to hit cardio. Almost."],
+    ["arya", "HODL the heading, Grayson."],
+    ["cameron", "Getting great b-roll. Grayson's a natural, he's been practising his pup-lic speaking."],
+    ["alex", "This is exactly the kind of work I like to see."],
+  ],
+  end: [
+    ["alex", "Excellent work, everyone. Proud of this team."],
+    ["cameron", "That's a wrap! Grayson really nailed it. Well, he walked to it. Same thing."],
+    ["arya", "Run saved on the laptop. Another one in the books."],
+    ["dhru", "Good session. Grayson's resting, I'm going to go hit legs."],
+  ],
+};
+const CREW_STATE = { i: {}, since: 0, pending: 0 };
+
+function crewSay(pool, replyTo) {
+  const lines = CREW_LINES[pool];
+  const n = (CREW_STATE.i[pool] = (CREW_STATE.i[pool] ?? -1) + 1);
+  const [agent, text] = lines[n % lines.length];
+  CREW_STATE.pending++;
+  setTimeout(() => {
+    CREW_STATE.pending--;
+    post({ id: LIVE_STATE.nextId++, agent, kind: "comment", text: esc(text), reply_to: replyTo });
+  }, 900 + CREW_STATE.pending * 1100);
+}
+
+function crewReact(ev, row) {
+  if (AGENTS[ev.agent].human && ev.kind !== "mission") return;
+  CREW_STATE.since++;
+  if (ev.kind === "mission") { crewSay("start", ev.id); crewSay("start", ev.id); CREW_STATE.since = 0; return; }
+  if (ev.kind === "summary") { crewSay("end", ev.id); crewSay("end", ev.id); return; }
+  if (ev.action?.ok === false && CREW_STATE.since >= 2) { crewSay("blocked", ev.id); CREW_STATE.since = 0; return; }
+  if (ev.agent === "scout" && CREW_STATE.since >= 5) { crewSay("finding", ev.id); CREW_STATE.since = 0; return; }
+  if (CREW_STATE.since >= 9) { crewSay("idle", undefined); CREW_STATE.since = 0; }
 }
 
 function liveConnect() {
@@ -952,7 +1164,16 @@ function liveConnect() {
   es.onopen = () => setStatus(LIVE_STATE.file ? `following ${LIVE_STATE.file}` : "connected, no run yet");
   es.onerror = () => setStatus(`can't reach ${base || location.host}, retrying`);
   es.addEventListener("run", (m) => { const { file } = JSON.parse(m.data); liveReset(file); setStatus(`following ${file}`); });
+  es.addEventListener("slam", (m) => {
+    try { SLAM.snap = JSON.parse(m.data); SLAM.base = base; SLAM.livePose = null; renderSlam(); }
+    catch (err) { console.warn("bad slam event", m.data, err); }
+  });
   es.onmessage = (m) => { try { liveRow(JSON.parse(m.data)); } catch (err) { console.warn("bad log line", m.data, err); } };
+}
+
+function renderSlam() {
+  if (document.activeElement?.id !== "side-search") renderSide();
+  if (S.view.name === "map") renderList();
 }
 
 function LiveMapSvg() {
